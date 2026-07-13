@@ -1,0 +1,15 @@
+# Maven
+backend/target/
+backend/*.iml
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Sensitive
+backend/src/main/resources/application.properties
+
+# Logs
+*.log

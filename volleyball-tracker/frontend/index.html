@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🏐 Volleyball Attendance Tracker</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+  <div class="header-icon">🏐</div>
+  <div>
+    <div class="header-title">Volleyball Attendance Tracker</div>
+    <div class="header-sub">Ground Discipline System</div>
+  </div>
+</div>
+
+<!-- Tabs -->
+<div class="tabs">
+  <button class="tab-btn" data-tab="players"     onclick="switchTab('players')">👥 Players</button>
+  <button class="tab-btn" data-tab="attendance"  onclick="switchTab('attendance')">📋 Attendance</button>
+  <button class="tab-btn" data-tab="report"      onclick="switchTab('report')">📊 Monthly Report</button>
+  <button class="tab-btn" data-tab="punishments" onclick="switchTab('punishments')">⚡ Punishments</button>
+</div>
+
+<div class="container">
+
+  <!-- Players Tab -->
+  <div class="tab-pane" id="tab-players">
+    <div class="two-col">
+      <div class="card">
+        <div class="section-title">➕ Add Player</div>
+        <div class="form-row">
+          <input class="input" id="player-name" placeholder="Player name" type="text" onkeydown="if(event.key==='Enter') addPlayer()"/>
+          <input class="input" id="player-position" placeholder="Position (e.g. Setter)" type="text"/>
+          <button class="btn btn-primary" onclick="addPlayer()">Add</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="section-title">👥 Team Roster</div>
+        <div class="player-list" id="player-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Attendance Tab -->
+  <div class="tab-pane" id="tab-attendance">
+    <div class="card">
+      <div class="form-row" style="margin-bottom:1rem">
+        <label style="color:var(--muted);font-size:.9rem;align-self:center">📅 Date:</label>
+        <input class="input" id="att-date" type="date" style="max-width:200px"/>
+        <button class="btn btn-nav" onclick="renderAttendanceTable()">Load</button>
+      </div>
+      <div id="attendance-section"></div>
+    </div>
+  </div>
+
+  <!-- Report Tab -->
+  <div class="tab-pane" id="tab-report">
+    <div class="card">
+      <div class="report-nav">
+        <button class="btn btn-nav" onclick="prevMonth()">◀</button>
+        <span id="report-month-label"></span>
+        <button class="btn btn-nav" onclick="nextMonth()">▶</button>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>Player</th>
+              <th class="text-center">Total Days</th>
+              <th class="text-center">Present</th>
+              <th class="text-center">Absent</th>
+              <th>Punishment</th>
+            </tr>
+          </thead>
+          <tbody id="report-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Punishments Tab -->
+  <div class="tab-pane" id="tab-punishments">
+    <div class="card">
+      <div class="section-title">⚡ Punishment Level Chart</div>
+      <p style="color:var(--muted);margin-bottom:1rem;font-size:.9rem">Based on total absent days per month:</p>
+      <div class="punishment-grid" id="punishment-grid"></div>
+    </div>
+  </div>
+
+</div>
+
+<script src="js/punishments.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
